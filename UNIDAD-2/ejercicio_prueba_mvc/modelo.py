@@ -7,9 +7,9 @@ class Medicamento:
 
     def vender(self, cantidad):
         if cantidad <= 0:
-            return False
+            raise ValueError("Error: la cantidad debe ser mayor que cero.")
         if cantidad > self.cajas:
-            return False
+            raise ValueError(f"Error: solo hay {self.cajas} cajas.")
         self.cajas -= cantidad
         return True
 
@@ -31,6 +31,10 @@ class ListaMedicamentos:
             self.listaMedicamentos.append(m)
 
     def registrar_medicamento(self, nombre, precio, cajas):
+        if not nombre.strip():
+            raise ValueError("Error: el nombre no puede estar vacío.")
+        if precio <= 0 or cajas < 0:
+            raise ValueError("Error: precio o cajas no válidos.")
         codigo = len(self.listaMedicamentos) + 1
         self.listaMedicamentos.append(Medicamento(codigo, nombre, precio, cajas))
         return codigo
@@ -47,9 +51,6 @@ class ListaMedicamentos:
     def vender_medicamento(self, codigo, cantidad):
         med = self.buscar_medicamento(codigo)
         if med is None:
-            return "ERROR: no existe ese código."
-        if cantidad <= 0:
-            return "ERROR: la cantidad debe ser mayor que cero."
-        if not med.vender(cantidad):
-            return f"ERROR: solo hay {med.cajas} cajas."
-        return f"Listo. Quedan {med.cajas} cajas."
+            raise ValueError("Error: no existe ese código.")
+        med.vender(cantidad)
+        return med.cajas

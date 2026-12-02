@@ -1,0 +1,42 @@
+from Docente import Docente
+from Estudiante import Estudiante
+
+lista_estudiantes = []
+estudiante1 = Estudiante("Samuel", "Tobar", "0150676677", "0990967076", "samtobar@gmail.com", 18, "Cuenca", "TSUDS", [10, 10, 9, 7, 10])
+print(estudiante1.validar_edad())
+lista_estudiantes.append(estudiante1)
+estudiante2 = Estudiante("John", "Cabrera", "0156767676", "0676767676", "john@hotmail.com", 23, "Cuenca", "TSUDS", [7, 9, 5, 8, 10])
+print(estudiante2.validar_edad())
+lista_estudiantes.append(estudiante2)
+estudiante3 = Estudiante("Santiago", "Rubio", "0108940210", "09999999999", "Santiago@hotmail.com", 24, "Cuenca", "Ingenieria en Sistemas", [5,6,7,8,9])
+print(estudiante3.validar_edad())
+lista_estudiantes.append(estudiante3)
+estudiante4 = Estudiante("Diego", "Rojas", "0106350210", "08888888888", "Diego@hotmail.com", 20, "Cuenca", "Ingenieria en Sistemas", [7,8,9,10,6])
+print(estudiante4.validar_edad())
+lista_estudiantes.append(estudiante4)
+estudiante5 = Estudiante("Domenica", "Crespo", "1716698081", "0777777777", "doms@hotmail.com", 20, "Cuenca", "Ingenieria en Sistemas", [9,10,8,7,6])
+print(estudiante5.validar_edad())
+lista_estudiantes.append(estudiante5)
+
+lista_docentes = []
+docente1 = Docente("Veronica", "Segarra", "0671297836", "871237981", "vero.segarra@hotmail.com", 40, "Cuenca", "Base de Datos II", 6)
+docente1.calcular_salario()
+print(docente1)
+lista_docentes.append(docente1)
+docente2 = Docente("Veronica", "Chimbo", "0187237981", "1873781377", "vero_chimbo@gmail.com", 37, "Cuenca", "POO II", 7)
+docente2.calcular_salario()
+print(docente2)
+lista_docentes.append(docente2)
+docente3 = Docente("Carmen", "Tacuri", "0912380987", "891237979", "carme.tacuri@gmail.com", 46, "Cuenca", "Desarrollo APPs Web", 7)
+docente3.calcular_salario()
+print(docente3)
+lista_docentes.append(docente3)
+docente4 = Docente("Diana", "Romero", "09182308910", "1328018988", "diana.romero@gmail.com", 42, "Cuenca", "Estadistica", 4)
+docente4.calcular_salario()
+print(docente4)
+lista_docentes.append(docente4)
+docente5 = Docente("Iliana", "Tinoco", "1980230880", "1792379178", "ili.tinoco@gmail.com", 40, "Cuenca", "Expreion oral y escrita", 1)
+docente5.calcular_salario()
+print(docente5)
+lista_docentes.append(docente5)
+
